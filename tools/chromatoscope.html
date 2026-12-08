@@ -358,7 +358,10 @@ function parseAB1(buffer, fileName){
 
   return {
     fileName,
-    name: sample || fileName.replace(/\.ab1$/i, ''),
+    // the file name wins, so that renaming a file renames its track;
+    // the sample name stored by the sequencer stays available in the tooltip
+    name: fileName.replace(/\.(ab1|abi|fsa)$/i, '') || sample,
+    sample,
     ch,
     ploc: readShorts(plocE),
     seq : readChars(pbasE).toUpperCase(),
@@ -413,7 +416,7 @@ function buildTrack(p){
   return {
     kind: 'trace',
     id: 't' + (++buildTrack.n),
-    name: p.name, fileName: p.fileName,
+    name: p.name, fileName: p.fileName, sample: p.sample || '',
     ch: p.ch, ploc, seq: p.seq, n, ns, sampleBase, norm,
     offset: 0, locked: false, matches: [],
     cuts: [], shifts: [0],
@@ -809,7 +812,7 @@ function buildLaneDOM(t){
   lane.dataset.id = t.id;
   lane.innerHTML = `
     <div class="rail">
-      <div class="tname" title="${esc(t.fileName)}"><span class="lgrip">⠿</span>${esc(t.name)}</div>
+      <div class="tname" title="${esc(t.fileName + (t.sample && t.sample !== t.name ? '\nsample: ' + t.sample : ''))}"><span class="lgrip">⠿</span>${esc(t.name)}</div>
       <div class="tmeta">
         <span class="bases">${t.n} bases</span>
         <span class="hitbox"></span>
