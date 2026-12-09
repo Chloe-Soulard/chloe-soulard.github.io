@@ -26,6 +26,10 @@
       </div>
     {% endif %}
 
+    {% if post.collection == 'publications' and post.header.teaser %}
+      <img class="pub-teaser" src="{{ post.header.teaser | prepend: '/images/' | prepend: base_path }}" alt="{{ post.header.teaser_alt | default: '' }}" loading="lazy">
+    {% endif %}
+
     <h2 class="archive__item-title" itemprop="headline">
       {% if post.link %}
         <a href="{{ post.link }}">{{ title }}</a> <a href="{{ base_path }}{{ post.url }}" rel="permalink"><i class="fa fa-link" aria-hidden="true" title="permalink"></i><span class="sr-only">Permalink</span></a>
@@ -34,9 +38,6 @@
       {% endif %}
     </h2>
 
-    {% if post.collection == 'publications' and post.header.teaser %}
-      <img class="pub-teaser" src="{{ post.header.teaser | prepend: '/images/' | prepend: base_path }}" alt="{{ post.header.teaser_alt | default: '' }}" loading="lazy">
-    {% endif %}
     
     {% if post.read_time %}
       <p class="page__meta">{% include read-time.html %}</p>

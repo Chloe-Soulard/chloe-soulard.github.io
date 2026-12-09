@@ -75,13 +75,13 @@
   padding-right: 0;
 }
 
-/* Publications page: a figure beside each article's description,
+/* Publications page: a figure to the left of each article's description,
    full width on narrow screens */
 .pub-teaser {
-  float: right;
-  width: 300px;
-  max-width: 40%;
-  margin: 0.2em 0 1em 1.5em;
+  float: left;
+  width: 260px;
+  max-width: 35%;
+  margin: 0.3em 1.5em 1em 0;
   border-radius: 4px;
 
   @media (max-width: 600px) {
@@ -92,4 +92,6 @@
     margin: 0.5em auto 1em;
   }
 }
+/* keep the text in its own column beside the figure instead of wrapping under it */
+.pub-teaser ~ * { overflow: hidden; }
 .pub-end { clear: both; }
