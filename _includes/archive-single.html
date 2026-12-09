@@ -33,6 +33,10 @@
         {% if post.paperurl %}<a href="{{ post.paperurl }}">{{ title }}</a>{% elsif post.collection == "teaching" %}{{ title }}{% else %}<a href="{{ base_path }}{{ post.url }}" rel="permalink">{{ title }}</a>{% endif %}
       {% endif %}
     </h2>
+
+    {% if post.collection == 'publications' and post.header.teaser %}
+      <img class="pub-teaser" src="{{ post.header.teaser | prepend: '/images/' | prepend: base_path }}" alt="{{ post.header.teaser_alt | default: '' }}" loading="lazy">
+    {% endif %}
     
     {% if post.read_time %}
       <p class="page__meta">{% include read-time.html %}</p>
@@ -79,6 +83,8 @@
     {% elsif post.bibtexurl %}
       <p><a href="{{ post.bibtexurl }}">Download Bibtex</a></p>
     {% endif %}
+
+    {% if post.collection == 'publications' and post.header.teaser %}<div class="pub-end"></div>{% endif %}
 
   </article>
 </div>

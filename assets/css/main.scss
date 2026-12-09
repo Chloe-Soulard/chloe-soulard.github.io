@@ -74,3 +74,22 @@
   padding-left: 0;
   padding-right: 0;
 }
+
+/* Publications page: a figure beside each article's description,
+   full width on narrow screens */
+.pub-teaser {
+  float: right;
+  width: 300px;
+  max-width: 40%;
+  margin: 0.2em 0 1em 1.5em;
+  border-radius: 4px;
+
+  @media (max-width: 600px) {
+    float: none;
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    margin: 0.5em auto 1em;
+  }
+}
+.pub-end { clear: both; }
